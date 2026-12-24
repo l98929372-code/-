@@ -1,0 +1,33 @@
+html,body{margin:0;height:100%;overflow:hidden;background:#030106}
+canvas{display:block;touch-action:none;cursor:grab}
+
+
+/* Fixed romantic dedication: independent of the rotating 3D bouquet. */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap');
+#bouquet-quote{
+  position:fixed;
+  z-index:10;
+  left:50%;
+  bottom:clamp(22px,5.2vh,54px);
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:calc(100vw - 36px);
+  box-sizing:border-box;
+  color:#e8d9b9;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(18px,2.15vw,27px);
+  font-weight:400;
+  letter-spacing:.055em;
+  line-height:1.25;
+  text-align:center;
+  text-wrap:balance;
+  text-shadow:0 1px 12px rgba(0,0,0,.72);
+  pointer-events:none;
+  opacity:0;
+  animation:quoteFadeIn 2.2s ease .8s forwards;
+}
+@keyframes quoteFadeIn{from{opacity:0; transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(max-width:600px){
+  #bouquet-quote{bottom:24px;font-size:clamp(17px,4.4vw,22px);letter-spacing:.035em;max-width:calc(100vw - 28px)}
+}
+@media(prefers-reduced-motion:reduce){#bouquet-quote{animation:none;opacity:1}}
